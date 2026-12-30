@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- `--check` looks up an endpoint with [LMX Labs](https://lmxlabs.app) before an x402 payment and prints a warning if the live payee differs from the listing, the endpoint was last seen down, or a paid check failed. It is off by default and never blocks a payment, including when the lookup is slow or down. The lookup sends the endpoint URL without its query string.
+- For library users, `createX402ProxyHandler` accepts an optional `fetch`.
+
 ## [0.13.0] - 2026-11-25
 
 ### Fixed

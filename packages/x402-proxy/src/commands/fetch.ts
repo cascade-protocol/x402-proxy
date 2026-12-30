@@ -18,7 +18,7 @@ import {
   type TxRecord,
 } from "../history.js";
 import { getHistoryPath, isConfigured, loadConfig } from "../lib/config.js";
-import { dim, error, info, isTTY } from "../lib/output.js";
+import { dim, error, info, isTTY, warn } from "../lib/output.js";
 import { buildX402Client, resolveWallet } from "../lib/resolve-wallet.js";
 
 function isStreamingResponse(res: Response): boolean {
@@ -33,6 +33,7 @@ type FetchFlags = {
   solanaKey: string | undefined;
   network: string | undefined;
   protocol: string | undefined;
+  check: boolean;
   json: boolean;
   verbose: boolean;
 };
@@ -91,6 +92,11 @@ Examples:
         brief: "Payment protocol (x402, mpp)",
         parse: String,
         optional: true,
+      },
+      check: {
+        kind: "boolean",
+        brief: "Look up the endpoint with LMX Labs before an x402 payment (warns, never blocks)",
+        default: false,
       },
       json: {
         kind: "boolean",
@@ -227,6 +233,16 @@ Examples:
     const maxDeposit = config?.mppSessionBudget ?? "1";
     verbose(`wallet source: ${wallet.source}`);
     verbose(`protocol: ${resolvedProtocol ?? "auto-detect"}, maxDeposit: ${maxDeposit}`);
+
+    let checkedFetch: typeof globalThis.fetch | undefined;
+    if (flags.check) {
+      if (resolvedProtocol === "mpp") {
+        warn("--check covers x402 payments only; this request uses MPP.");
+      } else {
+        const { createCheckedFetch } = await import("../lib/check.js");
+        checkedFetch = createCheckedFetch((message) => warn(message));
+      }
+    }
 
     let preferredNetwork = config?.defaultNetwork;
     if (!preferredNetwork && !flags.network && resolvedProtocol !== "mpp") {
@@ -367,7 +383,7 @@ Examples:
           spendLimitDaily: config?.spendLimitDaily,
           spendLimitPerTx: config?.spendLimitPerTx,
         });
-        const handler = createX402ProxyHandler({ client });
+        const handler = createX402ProxyHandler({ client, fetch: checkedFetch });
         response = await handler.x402Fetch(parsedUrl.toString(), init);
         x402Payment = handler.shiftPayment();
         usedProtocol = "x402";
@@ -379,7 +395,7 @@ Examples:
           spendLimitDaily: config?.spendLimitDaily,
           spendLimitPerTx: config?.spendLimitPerTx,
         });
-        const handler = createX402ProxyHandler({ client });
+        const handler = createX402ProxyHandler({ client, fetch: checkedFetch });
         response = await handler.x402Fetch(parsedUrl.toString(), init);
         x402Payment = handler.shiftPayment();
         usedProtocol = "x402";

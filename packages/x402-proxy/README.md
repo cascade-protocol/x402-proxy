@@ -48,6 +48,9 @@ $ npx x402-proxy -X POST \
 # Force a specific network
 $ npx x402-proxy --network base https://api.example.com/data
 
+# Look up the endpoint before paying (warns, never blocks)
+$ npx x402-proxy --check https://api.example.com/data
+
 # Debug protocol negotiation and payment flow
 $ npx x402-proxy --verbose https://api.example.com/data
 

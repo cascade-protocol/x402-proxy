@@ -78,6 +78,7 @@
     }
   },
   "devDependencies": {
+    "@lmx.labs/sdk": "^0.1.0",
     "@types/node": "^25.5.0",
     "openclaw": "^2026.4.1",
     "publint": "^0.3.18",
