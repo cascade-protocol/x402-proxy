@@ -90,6 +90,9 @@ importers:
         specifier: ^2.8.3
         version: 2.8.3
     devDependencies:
+      '@lmx.labs/sdk':
+        specifier: ^0.1.0
+        version: 0.1.0
       '@types/node':
         specifier: ^25.5.0
         version: 25.5.0
@@ -739,6 +742,10 @@ packages:
   '@line/bot-sdk@10.6.0':
     resolution: {integrity: sha512-4hSpglL/G/cW2JCcohaYz/BS0uOSJNV9IEYdMm0EiPEvDLayoI2hGq2D86uYPQFD2gvgkyhmzdShpWLG3P5r3w==}
     engines: {node: '>=20'}
+
+  '@lmx.labs/sdk@0.1.0':
+    resolution: {integrity: sha512-0uqPDyoXHIhhpFhMbDDrcF29NrYSf7mBOg0qe9Z5axMprHN745TxoA1q7b9ZBKFrTRAFaH3sp8Jt6rARQYG+Fg==}
+    engines: {node: '>=18'}
 
   '@lydell/node-pty-darwin-arm64@1.2.0-beta.3':
     resolution: {integrity: sha512-owcv+e1/OSu3bf9ZBdUQqJsQF888KyuSIiPYFNn0fLhgkhm9F3Pvha76Kj5mCPnodf7hh3suDe7upw7GPRXftQ==}
@@ -4592,6 +4599,8 @@ snapshots:
       axios: 1.13.6
     transitivePeerDependencies:
       - debug
+
+  '@lmx.labs/sdk@0.1.0': {}
 
   '@lydell/node-pty-darwin-arm64@1.2.0-beta.3':
     optional: true

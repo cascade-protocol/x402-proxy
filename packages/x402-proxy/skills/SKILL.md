@@ -68,6 +68,7 @@ x402-proxy wallet export-key mnemonic   # bare mnemonic to stdout
 --body, -d <DATA>         Request body (string or @file)
 --network <NETWORK>       Force payment chain (base, monad, solana, tempo)
 --protocol <PROTOCOL>    Payment protocol (x402, mpp)
+--check                  Look up the endpoint with LMX Labs before an x402 payment (warns, never blocks)
 --verbose                Show debug details (protocol negotiation, headers, payment flow)
 ```
 

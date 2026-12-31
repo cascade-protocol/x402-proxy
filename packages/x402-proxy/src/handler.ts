@@ -34,6 +34,8 @@ export type MppPaymentInfo = {
 
 export type X402ProxyOptions = {
   client: x402Client;
+  /** Fetch that receives each request and its paid retry. Defaults to the global fetch. */
+  fetch?: typeof globalThis.fetch;
 };
 
 export type X402ProxyHandler = {
@@ -123,7 +125,7 @@ export function createX402ProxyHandler(opts: X402ProxyOptions): X402ProxyHandler
     });
   });
 
-  const x402Fetch = wrapFetchWithPayment(globalThis.fetch, client);
+  const x402Fetch = wrapFetchWithPayment(opts.fetch ?? globalThis.fetch, client);
 
   return {
     x402Fetch,
